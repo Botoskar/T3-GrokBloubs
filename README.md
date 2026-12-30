@@ -82,7 +82,7 @@ Está en `runtime/bloub.js` → `PROJECTS`. Se puede editar y cambiar los nombre
 | Games | `nuage` (nube) | `#ef4444` | `neutre` |
 | Oscar | `cercle` | `#ffffff` | `neutre` |
 | Proyectos Con Claude | `nuage` | `#a855f7` | `neutre` |
-| Vercel.App-Nuvio | `squircle` | `#f6b23a` | `neutre` |
+| Torbox (o Vercel.App-Nuvio) | `squircle` | `#f6b23a` | `neutre` |
 | Sin proyecto / No project | `galet` (pebble) | `#5ab0ff` | `neutre` |
 
 Formas disponibles en el motor: `cercle`, `galet`, `squircle`, `capsule`, `triangle`, `hexagone`, `nuage`, `goutte`.

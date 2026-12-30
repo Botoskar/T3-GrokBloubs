@@ -14,7 +14,7 @@
     { slug: "games", names: ["games"], shape: "nuage", color: "#ef4444", expression: "neutre" },
     { slug: "oscar", names: ["oscar"], shape: "cercle", color: "#ffffff", expression: "neutre" },
     { slug: "proyectos-con-claude", names: ["proyectos con claude"], shape: "nuage", color: "#a855f7", expression: "neutre" },
-    { slug: "vercel-app-nuvio", names: ["vercel.app-nuvio"], shape: "squircle", color: "#f6b23a", expression: "neutre" },
+    { slug: "torbox", names: ["torbox", "vercel.app-nuvio"], shape: "squircle", color: "#f6b23a", expression: "neutre" },
     { slug: "no-project", names: ["sin proyecto", "no project"], shape: "galet", color: "#5ab0ff", expression: "neutre" }
   ];
 
