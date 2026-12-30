@@ -1,0 +1,138 @@
+/* Bloub en T3 Code: capa extra que se suma al tema actual sin reemplazar su CSS. */
+:root {
+  --bloub-size: 50px;
+  --bloub-chat-avatar: url("/project-faces/oscar.svg");
+}
+
+/* Columna del avatar del asistente: reserva lugar para el Bloub en vivo (78 px). */
+[data-message-role="assistant"] {
+  position: relative !important;
+  padding-left: 88px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  min-height: 84px !important;
+  overflow: visible !important;
+}
+
+/* Avatar idle para los mensajes anteriores del asistente. */
+[data-message-role="assistant"]::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: var(--bloub-size);
+  height: var(--bloub-size);
+  background: var(--bloub-chat-avatar) center / contain no-repeat;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.22));
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* En el último mensaje el avatar estático se oculta y lo dibuja el motor en vivo. */
+[data-message-role="assistant"][data-bloub-live]::before {
+  opacity: 0 !important;
+}
+
+/* Host del motor real de Bloub (estado dinámico, dentro del row para que no se recorte). */
+[data-message-role="assistant"] .bloub-live {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 78px;
+  height: 78px;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+[data-message-role="assistant"] .bloub-live svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Caras Bloub de proyecto en hilos/pinned de la barra lateral: 40 px. */
+[data-slot="sidebar"] img[src*="/api/assets/"],
+[data-slot="sidebar"] img.bloub-project-icon {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: none !important;
+  max-height: none !important;
+  flex-shrink: 0 !important;
+}
+
+[data-slot="sidebar"] span:has(> img[src*="/api/assets/"]),
+[data-slot="sidebar"] span:has(> img.bloub-project-icon) {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Las caras de proyecto (cabeceras plegables): 40 px, bien visibles pero sin invadir. */
+[data-slot="sidebar"] [data-project-folder] {
+  height: auto !important;
+  min-height: 54px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  overflow: visible !important;
+}
+
+[data-slot="sidebar"] [data-project-folder] > :first-child {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+[data-slot="sidebar"] [data-project-folder] img,
+[data-slot="sidebar"] [data-project-folder] img.bloub-project-icon {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 10px !important;
+}
+
+/* Cuando el proyecto tiene su Bloub en vivo, ocultamos el ícono estático sin mover el layout. */
+[data-project-folder][data-bloub-side] > :first-child {
+  opacity: 0 !important;
+}
+
+/* Host del Bloub en vivo de cada proyecto en la barra lateral. */
+.bloub-side-live {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  z-index: 40;
+  pointer-events: none;
+  display: none;
+}
+
+.bloub-side-live svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.22));
+}
+
+/* Tema oscuro Pixel-Koi Pond: colita de la burbuja del asistente arriba a la izquierda,
+   apuntando hacia la cara de Bloub. */
+.dark [data-message-role="assistant"] {
+  padding-top: 16px !important;
+}
+
+.dark [data-message-role="assistant"] .chat-markdown::after {
+  top: -2px !important;
+  bottom: auto !important;
+  left: -15px !important;
+  transform: rotate(90deg) scaleX(-1) !important;
+  transform-origin: center !important;
+}
