@@ -9,10 +9,39 @@
   const root = document.documentElement;
   const Lib = window.BloubLib;
 
+  /* Forma "trefle": cuatro hojas redondas (trébol de cuatro hojas) para Bloub. */
+  const CLOVER_RADII = (() => {
+    const circles = [
+      { x: 0.38, y: 0.38, r: 0.45 },
+      { x: -0.38, y: 0.38, r: 0.45 },
+      { x: -0.38, y: -0.38, r: 0.45 },
+      { x: 0.38, y: -0.38, r: 0.45 },
+      { x: 0, y: 0, r: 0.46 }
+    ];
+    const radii = [];
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      const ux = Math.cos(a);
+      const uy = Math.sin(a);
+      let best = 0;
+      for (const c of circles) {
+        const proj = c.x * ux + c.y * uy;
+        const perp2 = c.x * c.x + c.y * c.y - proj * proj;
+        const disc = c.r * c.r - perp2;
+        if (disc >= 0) best = Math.max(best, proj + Math.sqrt(disc));
+      }
+      radii.push(best);
+    }
+    const max = Math.max(...radii);
+    return radii.map((r) => (r / max) * 1.02);
+  })();
+  if (Lib && Lib.SHAPE_BY_ID) Lib.SHAPE_BY_ID.set("trefle", { id: "trefle", radii: CLOVER_RADII });
+
   const PROJECTS = [
     { slug: "cat-cursor", names: ["cat-cursor"], shape: "triangle", color: "#5ee08f", expression: "neutre" },
     { slug: "games", names: ["games"], shape: "nuage", color: "#ef4444", expression: "neutre" },
     { slug: "oscar", names: ["oscar"], shape: "cercle", color: "#ffffff", expression: "neutre" },
+    { slug: "panelcito", names: ["panelcito"], shape: "trefle", color: "#22c55e", expression: "neutre" },
     { slug: "proyectos-con-claude", names: ["proyectos con claude"], shape: "nuage", color: "#a855f7", expression: "neutre" },
     { slug: "torbox", names: ["torbox", "vercel.app-nuvio"], shape: "squircle", color: "#f6b23a", expression: "neutre" },
     { slug: "no-project", names: ["sin proyecto", "no project"], shape: "galet", color: "#5ab0ff", expression: "neutre" }
@@ -35,7 +64,7 @@
 
   const norm = (s) => (s || "").replace(/\s+/g, " ").trim().toLowerCase();
   let lastSlug = "no-project";
-  let currentProject = PROJECTS.find((p) => p.slug === lastSlug) || PROJECTS[5];
+  let currentProject = PROJECTS.find((p) => p.slug === lastSlug) || PROJECTS.find((p) => p.slug === "no-project") || PROJECTS[PROJECTS.length - 1];
 
   let scheduled = false;
   let hostRow = null;
@@ -118,7 +147,7 @@
       currentProject = project;
       lastSlug = project.slug;
     } else {
-      currentProject = PROJECTS.find((p) => p.slug === lastSlug) || PROJECTS[5];
+      currentProject = PROJECTS.find((p) => p.slug === lastSlug) || PROJECTS.find((p) => p.slug === "no-project") || PROJECTS[PROJECTS.length - 1];
     }
     root.style.setProperty("--bloub-chat-avatar", `url("/project-faces/${currentProject.slug}.svg")`);
     return currentProject;
