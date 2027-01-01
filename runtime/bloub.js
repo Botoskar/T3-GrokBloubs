@@ -37,11 +37,32 @@
   })();
   if (Lib && Lib.SHAPE_BY_ID) Lib.SHAPE_BY_ID.set("trefle", { id: "trefle", radii: CLOVER_RADII });
 
+  /* Forma "chispa": destello de 10 rayos redondeados, inspirado en el logo de Claude. */
+  const CHISPA_RADII = (() => {
+    const base = 0.84;
+    const amp = 0.18;
+    const power = 1.1;
+    const rays = 10;
+    const peak = (-43 * Math.PI) / 180;
+    const wobble = 0.04;
+    const radii = [];
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      const bump = Math.pow((1 + Math.cos(rays * (a - peak))) / 2, power);
+      const w = 1 + wobble * Math.cos(3 * a + 0.6) + wobble * 0.5 * Math.cos(5 * a + 1.3);
+      radii.push((base + amp * bump) * w);
+    }
+    const max = Math.max(...radii);
+    return radii.map((r) => (r / max) * 1.02);
+  })();
+  if (Lib && Lib.SHAPE_BY_ID) Lib.SHAPE_BY_ID.set("chispa", { id: "chispa", radii: CHISPA_RADII });
+
   const PROJECTS = [
     { slug: "cat-cursor", names: ["cat-cursor"], shape: "triangle", color: "#5ee08f", expression: "neutre" },
     { slug: "games", names: ["games"], shape: "nuage", color: "#ef4444", expression: "neutre" },
     { slug: "oscar", names: ["oscar"], shape: "cercle", color: "#ffffff", expression: "neutre" },
     { slug: "panelcito", names: ["panelcito"], shape: "trefle", color: "#22c55e", expression: "neutre" },
+    { slug: "raw-videos", names: ["raw videos", "raw-videos", "rawvideos"], shape: "chispa", color: "#d97757", expression: "neutre" },
     { slug: "proyectos-con-claude", names: ["proyectos con claude"], shape: "nuage", color: "#a855f7", expression: "neutre" },
     { slug: "torbox", names: ["torbox", "vercel.app-nuvio"], shape: "squircle", color: "#f6b23a", expression: "neutre" },
     { slug: "no-project", names: ["sin proyecto", "no project"], shape: "galet", color: "#5ab0ff", expression: "neutre" }
@@ -204,23 +225,25 @@
     return document.documentElement.classList.contains("dark") ? "#0b1418" : "#ffffff";
   }
 
-  function buildSvg(frame, ink, paperColor, uid) {
+  function buildSvg(frame, ink, paperColor, uid, shapeId) {
     const R = Lib.RAYON;
     const DEMI = 158;
     const vb = `${-DEMI} ${-DEMI} ${DEMI * 2} ${DEMI * 2}`;
     const defs = [];
     const maskId = `${uid}-mask`;
     const gradId = (id) => `${uid}-g-${esc(id)}`;
+    const eyeMarkup = frame.eyes
+      .map(
+        (e) =>
+          `<path d="${esc(e.d)}" transform="${esc(e.matrix)}" opacity="${e.alpha}" fill="#000"/>`
+      )
+      .join("");
+    const eyes = shapeId === "chispa" ? `<g transform="translate(-9 5)">${eyeMarkup}</g>` : eyeMarkup;
 
     defs.push(
       `<mask id="${maskId}" maskUnits="userSpaceOnUse" x="${-DEMI}" y="${-DEMI}" width="${DEMI * 2}" height="${DEMI * 2}">` +
         `<path d="${esc(frame.bodyPath)}" fill="#fff"/>` +
-        frame.eyes
-          .map(
-            (e) =>
-              `<path d="${esc(e.d)}" transform="${esc(e.matrix)}" opacity="${e.alpha}" fill="#000"/>`
-          )
-          .join("") +
+        eyes +
         (frame.notch
           ? `<circle cx="${frame.notch.x}" cy="${frame.notch.y}" r="${frame.notch.r}" fill="#000"/>`
           : "") +
@@ -389,7 +412,7 @@
     if (!engine) return;
 
     const frame = engine.sample(now);
-    host.innerHTML = buildSvg(frame, currentProject.color, paper, "bloub-chat-live");
+    host.innerHTML = buildSvg(frame, currentProject.color, paper, "bloub-chat-live", currentProject.shape);
   }
 
   /* ---------- Caras en vivo en la barra lateral (por proyecto) ---------- */
@@ -564,7 +587,7 @@
       }
       applyRunnerActivity(r, activity, now);
       const frame = r.engine.sample(now);
-      r.host.innerHTML = buildSvg(frame, project.color, r.paper, `bloub-side-${project.slug}`);
+      r.host.innerHTML = buildSvg(frame, project.color, r.paper, `bloub-side-${project.slug}`, project.shape);
     }
     for (const [slug, r] of sideRunners) {
       if (!seen.has(slug)) r.host.style.display = "none";

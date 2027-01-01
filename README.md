@@ -82,11 +82,12 @@ Está en `runtime/bloub.js` → `PROJECTS`. Se puede editar y cambiar los nombre
 | Games | `nuage` (nube) | `#ef4444` | `neutre` |
 | Oscar | `cercle` | `#ffffff` | `neutre` |
 | Panelcito | `trefle` (trébol de 4 hojas) | `#22c55e` | `neutre` |
+| Raw Videos | `chispa` (destello tipo Claude) | `#d97757` | `neutre` |
 | Proyectos Con Claude | `nuage` | `#a855f7` | `neutre` |
 | Torbox (o Vercel.App-Nuvio) | `squircle` | `#f6b23a` | `neutre` |
 | Sin proyecto / No project | `galet` (pebble) | `#5ab0ff` | `neutre` |
 
-Formas disponibles en el motor: `cercle`, `galet`, `squircle`, `capsule`, `triangle`, `hexagone`, `nuage`, `goutte`, más `trefle` (trébol de cuatro hojas, definida en `bloub.js`).
+Formas disponibles en el motor: `cercle`, `galet`, `squircle`, `capsule`, `triangle`, `hexagone`, `nuage`, `goutte`, más `trefle` (trébol de cuatro hojas) y `chispa` (destello tipo logo de Claude), definidas en `bloub.js`.
 Expresiones: `neutre`, `attentif`, `surpris`, `excite`, `heureux`, `hilare`, `colere`, `triste`, `effraye`, `mefiant`, `confus`, `curieux`, `fier`, `timide`, `blase`, `somnolent`.
 
 ### Cambiar estilos o agregar un proyecto

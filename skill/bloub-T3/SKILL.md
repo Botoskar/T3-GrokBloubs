@@ -52,7 +52,7 @@ Editar `PROJECTS` en `runtime/bloub.js` (y copiar el archivo a la carpeta del fr
 ```
 
 - `names`: textos que pueden aparecer en la carpeta de la sidebar (en minúsculas). Para el proyecto scratch usar `sin proyecto` y `no project`.
-- Formas: `cercle`, `galet`, `squircle`, `capsule`, `triangle`, `hexagone`, `nuage`, `goutte`, más `trefle` (trébol de 4 hojas definido en `bloub.js`).
+- Formas: `cercle`, `galet`, `squircle`, `capsule`, `triangle`, `hexagone`, `nuage`, `goutte`, más `trefle` (trébol de 4 hojas) y `chispa` (destello tipo logo de Claude), definidas en `bloub.js`.
 - Expresiones: `neutre`, `attentif`, `surpris`, `excite`, `heureux`, `hilare`, `colere`, `triste`, `effraye`, `mefiant`, `confus`, `curieux`, `fier`, `timide`, `blase`, `somnolent`.
 - Para que los avatares estáticos/hilos usen la misma forma/color, regenerar los SVG de `runtime/project-faces/` con el motor de Bloub y copiarlos también a la carpeta instalada. (Opcional: en T3 `Settings → Projects` se puede asignar el SVG como icono de proyecto.)
 
